@@ -2,7 +2,19 @@
 
 [进入 LearnLoop 学习工作台](https://lingnan-learnloop.streamlit.app/)
 
-LearnLoop 面向初学编程的学生，研究一次作答怎样帮助系统决定下一步教什么。当前课程围绕闭区间二分查找展开。课程、诊断和判题可以直接使用。需要 AI 讲解时，在课程页面的 API 入口输入自己的 OpenAI API Key。提问使用 `gpt-6.2-astra`，按各自 API 项目计费。刷新或关闭页面后需重新输入。
+LearnLoop 面向初学编程的学生，研究一次作答怎样帮助系统决定下一步教什么。当前课程围绕闭区间二分查找展开。课程、诊断和判题可以直接使用。
+
+### 连接自己的模型
+
+点击课程顶部的「连接 API」，选择服务商，粘贴该平台的 API Key。提交 AI 提问时，LearnLoop 将本题和作答证据发送给所选服务，费用计入该密钥所属账户。密钥只在当前标签页有效，刷新后需要重新输入。
+
+| 服务商 | 需要填写什么 |
+| --- | --- |
+| Kimi（月之暗面） | 选择创建密钥的中国站或国际站，粘贴该站的开放平台 API Key。默认模型为 `kimi-k3.1-pro`，可填写其他已获权限的模型 ID。[中国站](https://platform.kimi.com/docs/get-api-key) · [国际站](https://platform.kimi.ai/docs/get-your-api-key) |
+| DeepSeek | 粘贴 DeepSeek 开放平台的密钥，默认使用 `deepseek-flash`。[官方接口](https://api-docs.deepseek.com/) |
+| 通义千问 Qwen | 选择签发密钥的阿里云百炼地域，或使用控制台提供的工作空间地址，再粘贴密钥。默认使用 `qwen-plus`。[地域与地址](https://help.aliyun.com/zh/model-studio/base-url) |
+| OpenAI | 粘贴 OpenAI API 项目密钥，默认使用 `gpt-6.2-astra`。 |
+| 自定义兼容接口 | 填写服务商提供的公网 HTTPS Base URL（443 端口）、模型 ID 和密钥。接口需支持 OpenAI 格式的非流式 `/chat/completions`。 |
 
 ## 课堂介绍
 
