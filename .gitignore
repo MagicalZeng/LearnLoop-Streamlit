@@ -1,0 +1,6 @@
+*
+!.gitignore
+!README.md
+!requirements.txt
+!streamlit_app.py
+!learnloop.release
