@@ -1,5 +1,6 @@
 """Open the authenticated LearnLoop release on the Streamlit server."""
 import hashlib
+import importlib
 import io
 import os
 import runpy
@@ -39,6 +40,24 @@ def run_lock():
     return threading.RLock()
 
 
+def activate_release(source):
+    """Select this release even when Streamlit kept the previous Python process."""
+    backend_file = getattr(sys.modules.get("backend"), "__file__", None)
+    previous = Path(backend_file).resolve().parents[1] if backend_file else None
+    if previous is not None and previous != source:
+        # Merely changing sys.path leaves backend.storage.ROOT, route closures,
+        # and all future imports bound to the old extracted package.
+        for name in tuple(sys.modules):
+            if name == "backend" or name.startswith("backend."):
+                sys.modules.pop(name, None)
+        if previous.name.startswith("learnloop-"):
+            sys.path[:] = [entry for entry in sys.path if entry != str(previous)]
+        importlib.invalidate_caches()
+    source_path = str(source)
+    if sys.path[:1] != [source_path]:
+        sys.path[:] = [source_path, *(entry for entry in sys.path if entry != source_path)]
+
+
 try:
     release_key = st.secrets.get("LEARNLOOP_RELEASE_KEY")
 except FileNotFoundError:
@@ -58,7 +77,6 @@ except (InvalidToken, ValueError, OSError, zipfile.BadZipFile):
     st.stop()
 
 with run_lock():
-    source_path = str(source)
-    if source_path not in sys.path:
-        sys.path.insert(0, source_path)
-    runpy.run_path(str(source / "streamlit_app.py"), run_name="__main__")
+    activate_release(source)
+    runpy.run_path(str(source / "streamlit_app.py"), run_name="__main__",
+                   init_globals={"LEARNLOOP_RELEASE_SHA": release_sha})
