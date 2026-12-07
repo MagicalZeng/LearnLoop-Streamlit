@@ -1,5 +1,7 @@
 # LearnLoop
 
+[进入 LearnLoop 学习工作台](https://lingnan-learnloop.streamlit.app/)
+
 LearnLoop 是一个编程学习工作台。选择学习阶段后，可以按章节阅读、运行代码练习，并根据边界测试和诊断题的反馈复习。组员打开同一个应用链接，各自在自己的浏览器中保留作答进度。
 
 ## 部署到 Streamlit Community Cloud
